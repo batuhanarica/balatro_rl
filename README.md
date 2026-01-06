@@ -25,7 +25,7 @@ This project implements a complete reinforcement learning pipeline for playing B
 - **Complete Game Simulation**: Full implementation of Balatro mechanics including 15+ deck types, poker hand scoring, and ante progression
 - **Action Masking**: Invalid actions are masked during training, improving learning efficiency
 - **16 Deck Types**: Red, Blue, Yellow, Green, Black, Magic, Nebula, Ghost, Abandoned, Checkered, Zodiac, Painted, Anaglyph, Plasma, and Erratic decks
-- **Joker System**: 20+ joker types with passive, scaling, suit-based, and modifier effects
+- **Joker System**: 150 joker types with passive, scaling, suit-based, and modifier effects
 - **Consumable System**: Tarot, Planet, and Spectral cards with enhancement, edition, and seal modifications
 - **Shop Mechanics**: Dynamic shop with buying, selling, and reroll functionality
 - **Dense Reward Shaping**: Rewards for hand quality, score progress, and strategic decisions

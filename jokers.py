@@ -19,160 +19,160 @@ class EffectTarget:
     RIGHT_JOKER = 4   
 
 # --- JOKER DEFINITIONS ---
+# All 150 jokers from Balatro with their properties
+# Rarity: 1=Common (61), 2=Uncommon (64), 3=Rare (20), 4=Legendary (5)
 JOKER_DEFINITIONS = {
-    # --- COMMON ---
-    "Joker": {
-        "id": 1, "rarity": 1, "cost": 2, 
-        "chips": 0, "mult": 4, "x_mult": 1.0, 
-        "type": EffectType.PASSIVE, "target": EffectTarget.GLOBAL,
-        "desc": "+4 Mult"
-    },
-    "Greedy Joker": {
-        "id": 2, "rarity": 1, "cost": 5, 
-        "chips": 0, "mult": 4, "x_mult": 1.0, 
-        "type": EffectType.SUIT_BASED, "target": EffectTarget.PLAYED_CARDS,
-        "suit_req": 3, # Diamonds
-        "desc": "+4 Mult per Diamond"
-    },
-    "Lusty Joker": {
-        "id": 3, "rarity": 1, "cost": 5, 
-        "chips": 0, "mult": 4, "x_mult": 1.0, 
-        "type": EffectType.SUIT_BASED, "target": EffectTarget.PLAYED_CARDS,
-        "suit_req": 1, # Hearts
-        "desc": "+4 Mult per Heart"
-    },
-    "Sly Joker": {
-        "id": 10, "rarity": 1, "cost": 3, 
-        "chips": 50, "mult": 0, "x_mult": 1.0, 
-        "type": EffectType.HAND_BASED, "target": EffectTarget.GLOBAL,
-        "hand_req": "PAIR",
-        "desc": "+50 Chips if Pair"
-    },
-    "Half Joker": {
-        "id": 15, "rarity": 1, "cost": 4, 
-        "chips": 0, "mult": 20, "x_mult": 1.0, 
-        "type": EffectType.MODIFIER, "target": EffectTarget.PLAYED_CARDS,
-        "desc": "+20 Mult if <= 3 cards played"
-    },
-    "Banner": {
-        "id": 20, "rarity": 1, "cost": 5, 
-        "chips": 40, "mult": 0, "x_mult": 1.0, 
-        "type": EffectType.SCALING, "target": EffectTarget.GLOBAL,
-        "desc": "+40 Chips per discard left"
-    },
-
-    # --- UNCOMMON ---
-    "Gros Michel": {
-        "id": 30, "rarity": 1, "cost": 5, 
-        "chips": 0, "mult": 15, "x_mult": 1.0, 
-        "type": EffectType.PASSIVE, "target": EffectTarget.GLOBAL,
-        "perishable": True,
-        "desc": "+15 Mult, 1/6 chance to die"
-    },
-    "Ride the Bus": {
-        "id": 31, "rarity": 1, "cost": 5, 
-        "chips": 0, "mult": 0, "x_mult": 1.0, 
-        "type": EffectType.SCALING, "target": EffectTarget.GLOBAL,
-        "scaling_inc": 1,
-        "desc": "+1 Mult per consecutive hand without face cards"
-    },
-    "Runner": {
-        "id": 32, "rarity": 1, "cost": 5, 
-        "chips": 10, "mult": 0, "x_mult": 1.0, 
-        "type": EffectType.SCALING, "target": EffectTarget.GLOBAL,
-        "scaling_inc": 10,
-        "desc": "+10 Chips if Straight played"
-    },
-    "Constellation": {
-        "id": 33, "rarity": 2, "cost": 6, 
-        "chips": 0, "mult": 0, "x_mult": 1.0, 
-        "type": EffectType.SCALING, "target": EffectTarget.GLOBAL,
-        "scaling_inc": 0.1,
-        "desc": "x0.1 Mult per Planet card used"
-    },
-
-    # --- RARE ---
-    "Cavendish": {
-        "id": 50, "rarity": 1, "cost": 5, 
-        "chips": 0, "mult": 0, "x_mult": 3.0, 
-        "type": EffectType.PASSIVE, "target": EffectTarget.GLOBAL,
-        "perishable": True,
-        "desc": "x3 Mult, 1/1000 chance to die"
-    },
-    "Card Sharp": {
-        "id": 51, "rarity": 2, "cost": 6, 
-        "chips": 0, "mult": 0, "x_mult": 3.0, 
-        "type": EffectType.MODIFIER, "target": EffectTarget.GLOBAL,
-        "desc": "x3 Mult if hand type played this round"
-    },
-    "Blueprint": {
-        "id": 60, "rarity": 3, "cost": 10, 
-        "chips": 0, "mult": 0, "x_mult": 1.0, 
-        "type": EffectType.COPY, "target": EffectTarget.RIGHT_JOKER,
-        "desc": "Copies ability of Joker to the right"
-    },
-    "Brainstorm": {
-        "id": 61, "rarity": 3, "cost": 10, 
-        "chips": 0, "mult": 0, "x_mult": 1.0, 
-        "type": EffectType.COPY, "target": EffectTarget.LEFT_JOKER,
-        "desc": "Copies ability of leftmost Joker"
-    },
-
-    # --- LEGENDARY / RULE BENDERS ---
-    "Four Fingers": {
-        "id": 80, "rarity": 2, "cost": 6, 
-        "chips": 0, "mult": 0, "x_mult": 1.0, 
-        "type": EffectType.MODIFIER, "target": EffectTarget.GLOBAL,
-        "desc": "Flush/Straight needs 4 cards"
-    },
-    "Shortcut": {
-        "id": 81, "rarity": 2, "cost": 6, 
-        "chips": 0, "mult": 0, "x_mult": 1.0, 
-        "type": EffectType.MODIFIER, "target": EffectTarget.GLOBAL,
-        "desc": "Straights can make gaps of 1 rank"
-    }
+    "Joker": {"id": 1, "rarity": 1, "cost": 2, "chips": 0, "mult": 4, "x_mult": 1.0, "type": EffectType.PASSIVE, "target": EffectTarget.GLOBAL, "desc": "+4 Mult"},
+    "Greedy Joker": {"id": 2, "rarity": 1, "cost": 5, "chips": 0, "mult": 3, "x_mult": 1.0, "type": EffectType.SUIT_BASED, "target": EffectTarget.PLAYED_CARDS, "suit_req": 3, "desc": "+3 Mult per Diamond"},
+    "Lusty Joker": {"id": 3, "rarity": 1, "cost": 5, "chips": 0, "mult": 3, "x_mult": 1.0, "type": EffectType.SUIT_BASED, "target": EffectTarget.PLAYED_CARDS, "suit_req": 1, "desc": "+3 Mult per Heart"},
+    "Wrathful Joker": {"id": 4, "rarity": 1, "cost": 5, "chips": 0, "mult": 3, "x_mult": 1.0, "type": EffectType.SUIT_BASED, "target": EffectTarget.PLAYED_CARDS, "suit_req": 2, "desc": "+3 Mult per Spade"},
+    "Gluttonous Joker": {"id": 5, "rarity": 1, "cost": 5, "chips": 0, "mult": 3, "x_mult": 1.0, "type": EffectType.SUIT_BASED, "target": EffectTarget.PLAYED_CARDS, "suit_req": 0, "desc": "+3 Mult per Club"},
+    "Jolly Joker": {"id": 6, "rarity": 1, "cost": 3, "chips": 0, "mult": 8, "x_mult": 1.0, "type": EffectType.HAND_BASED, "target": EffectTarget.GLOBAL, "hand_req": "PAIR", "desc": "+8 Mult if Pair"},
+    "Zany Joker": {"id": 7, "rarity": 1, "cost": 4, "chips": 0, "mult": 12, "x_mult": 1.0, "type": EffectType.HAND_BASED, "target": EffectTarget.GLOBAL, "hand_req": "THREE_OF_A_KIND", "desc": "+12 Mult if Three of a Kind"},
+    "Mad Joker": {"id": 8, "rarity": 1, "cost": 4, "chips": 0, "mult": 10, "x_mult": 1.0, "type": EffectType.HAND_BASED, "target": EffectTarget.GLOBAL, "hand_req": "TWO_PAIR", "desc": "+10 Mult if Two Pair"},
+    "Crazy Joker": {"id": 9, "rarity": 1, "cost": 4, "chips": 0, "mult": 12, "x_mult": 1.0, "type": EffectType.HAND_BASED, "target": EffectTarget.GLOBAL, "hand_req": "STRAIGHT", "desc": "+12 Mult if Straight"},
+    "Droll Joker": {"id": 10, "rarity": 1, "cost": 4, "chips": 0, "mult": 10, "x_mult": 1.0, "type": EffectType.HAND_BASED, "target": EffectTarget.GLOBAL, "hand_req": "FLUSH", "desc": "+10 Mult if Flush"},
+    "Sly Joker": {"id": 11, "rarity": 1, "cost": 3, "chips": 50, "mult": 0, "x_mult": 1.0, "type": EffectType.HAND_BASED, "target": EffectTarget.GLOBAL, "hand_req": "PAIR", "desc": "+50 Chips if Pair"},
+    "Wily Joker": {"id": 12, "rarity": 1, "cost": 4, "chips": 100, "mult": 0, "x_mult": 1.0, "type": EffectType.HAND_BASED, "target": EffectTarget.GLOBAL, "hand_req": "THREE_OF_A_KIND", "desc": "+100 Chips if Three of a Kind"},
+    "Clever Joker": {"id": 13, "rarity": 1, "cost": 4, "chips": 80, "mult": 0, "x_mult": 1.0, "type": EffectType.HAND_BASED, "target": EffectTarget.GLOBAL, "hand_req": "TWO_PAIR", "desc": "+80 Chips if Two Pair"},
+    "Devious Joker": {"id": 14, "rarity": 1, "cost": 4, "chips": 100, "mult": 0, "x_mult": 1.0, "type": EffectType.HAND_BASED, "target": EffectTarget.GLOBAL, "hand_req": "STRAIGHT", "desc": "+100 Chips if Straight"},
+    "Crafty Joker": {"id": 15, "rarity": 1, "cost": 4, "chips": 80, "mult": 0, "x_mult": 1.0, "type": EffectType.HAND_BASED, "target": EffectTarget.GLOBAL, "hand_req": "FLUSH", "desc": "+80 Chips if Flush"},
+    "Half Joker": {"id": 16, "rarity": 1, "cost": 5, "chips": 0, "mult": 20, "x_mult": 1.0, "type": EffectType.MODIFIER, "target": EffectTarget.GLOBAL, "desc": "+20 Mult if 3 or fewer cards"},
+    "Joker Stencil": {"id": 17, "rarity": 2, "cost": 8, "chips": 0, "mult": 0, "x_mult": 1.0, "type": EffectType.MODIFIER, "target": EffectTarget.GLOBAL, "desc": "X1 Mult per empty Joker slot"},
+    "Four Fingers": {"id": 18, "rarity": 2, "cost": 7, "chips": 0, "mult": 0, "x_mult": 1.0, "type": EffectType.MODIFIER, "target": EffectTarget.GLOBAL, "desc": "Flush/Straight need 4 cards"},
+    "Mime": {"id": 19, "rarity": 2, "cost": 5, "chips": 0, "mult": 0, "x_mult": 1.0, "type": EffectType.MODIFIER, "target": EffectTarget.GLOBAL, "desc": "Retrigger all held card abilities"},
+    "Credit Card": {"id": 20, "rarity": 1, "cost": 1, "chips": 0, "mult": 0, "x_mult": 1.0, "type": EffectType.ECONOMY, "target": EffectTarget.GLOBAL, "desc": "Go to -$20 debt"},
+    "Ceremonial Dagger": {"id": 21, "rarity": 2, "cost": 6, "chips": 0, "mult": 0, "x_mult": 1.0, "type": EffectType.SCALING, "target": EffectTarget.GLOBAL, "desc": "Destroy right Joker, +2x sell value Mult"},
+    "Banner": {"id": 22, "rarity": 1, "cost": 5, "chips": 30, "mult": 0, "x_mult": 1.0, "type": EffectType.SCALING, "target": EffectTarget.GLOBAL, "desc": "+30 Chips per discard"},
+    "Mystic Summit": {"id": 23, "rarity": 1, "cost": 5, "chips": 0, "mult": 15, "x_mult": 1.0, "type": EffectType.MODIFIER, "target": EffectTarget.GLOBAL, "desc": "+15 Mult if 0 discards"},
+    "Marble Joker": {"id": 24, "rarity": 2, "cost": 6, "chips": 0, "mult": 0, "x_mult": 1.0, "type": EffectType.MODIFIER, "target": EffectTarget.GLOBAL, "desc": "Add Stone card when blind selected"},
+    "Loyalty Card": {"id": 25, "rarity": 2, "cost": 5, "chips": 0, "mult": 0, "x_mult": 4.0, "type": EffectType.MODIFIER, "target": EffectTarget.GLOBAL, "desc": "X4 Mult every 6 hands"},
+    "8 Ball": {"id": 26, "rarity": 1, "cost": 5, "chips": 0, "mult": 0, "x_mult": 1.0, "type": EffectType.MODIFIER, "target": EffectTarget.GLOBAL, "desc": "1 in 4 chance for 8s to create Tarot"},
+    "Misprint": {"id": 27, "rarity": 1, "cost": 4, "chips": 0, "mult": 12, "x_mult": 1.0, "type": EffectType.PASSIVE, "target": EffectTarget.GLOBAL, "desc": "+0-23 Mult random"},
+    "Dusk": {"id": 28, "rarity": 2, "cost": 5, "chips": 0, "mult": 0, "x_mult": 1.0, "type": EffectType.MODIFIER, "target": EffectTarget.GLOBAL, "desc": "Retrigger all cards in final hand"},
+    "Raised Fist": {"id": 29, "rarity": 1, "cost": 5, "chips": 0, "mult": 0, "x_mult": 1.0, "type": EffectType.MODIFIER, "target": EffectTarget.GLOBAL, "desc": "+Mult x2 per lowest rank"},
+    "Chaos the Clown": {"id": 30, "rarity": 1, "cost": 4, "chips": 0, "mult": 0, "x_mult": 1.0, "type": EffectType.MODIFIER, "target": EffectTarget.GLOBAL, "desc": "1 free shop reroll"},
+    "Fibonacci": {"id": 31, "rarity": 2, "cost": 8, "chips": 0, "mult": 8, "x_mult": 1.0, "type": EffectType.SUIT_BASED, "target": EffectTarget.PLAYED_CARDS, "desc": "+8 Mult for Ace/2/3/5/8"},
+    "Steel Joker": {"id": 32, "rarity": 2, "cost": 7, "chips": 0, "mult": 0, "x_mult": 1.2, "type": EffectType.MODIFIER, "target": EffectTarget.GLOBAL, "desc": "X0.2 Mult per Steel card"},
+    "Scary Face": {"id": 33, "rarity": 1, "cost": 4, "chips": 30, "mult": 0, "x_mult": 1.0, "type": EffectType.SUIT_BASED, "target": EffectTarget.PLAYED_CARDS, "desc": "+30 Chips for face cards"},
+    "Abstract Joker": {"id": 34, "rarity": 1, "cost": 4, "chips": 0, "mult": 3, "x_mult": 1.0, "type": EffectType.SCALING, "target": EffectTarget.GLOBAL, "desc": "+3 Mult per Joker"},
+    "Delayed Gratification": {"id": 35, "rarity": 1, "cost": 4, "chips": 0, "mult": 0, "x_mult": 1.0, "type": EffectType.ECONOMY, "target": EffectTarget.GLOBAL, "desc": "$2 per discard if none used"},
+    "Hack": {"id": 36, "rarity": 2, "cost": 6, "chips": 0, "mult": 0, "x_mult": 1.0, "type": EffectType.MODIFIER, "target": EffectTarget.GLOBAL, "desc": "Retrigger 2/3/4/5"},
+    "Pareidolia": {"id": 37, "rarity": 2, "cost": 5, "chips": 0, "mult": 0, "x_mult": 1.0, "type": EffectType.MODIFIER, "target": EffectTarget.GLOBAL, "desc": "All cards are face cards"},
+    "Gros Michel": {"id": 38, "rarity": 1, "cost": 5, "chips": 0, "mult": 15, "x_mult": 1.0, "type": EffectType.PASSIVE, "target": EffectTarget.GLOBAL, "perishable": True, "desc": "+15 Mult, 1 in 6 die"},
+    "Even Steven": {"id": 39, "rarity": 1, "cost": 4, "chips": 0, "mult": 4, "x_mult": 1.0, "type": EffectType.SUIT_BASED, "target": EffectTarget.PLAYED_CARDS, "desc": "+4 Mult for even ranks"},
+    "Odd Todd": {"id": 40, "rarity": 1, "cost": 4, "chips": 31, "mult": 0, "x_mult": 1.0, "type": EffectType.SUIT_BASED, "target": EffectTarget.PLAYED_CARDS, "desc": "+31 Chips for odd ranks"},
+    "Scholar": {"id": 41, "rarity": 1, "cost": 4, "chips": 20, "mult": 4, "x_mult": 1.0, "type": EffectType.SUIT_BASED, "target": EffectTarget.PLAYED_CARDS, "desc": "+20 Chips/+4 Mult for Aces"},
+    "Business Card": {"id": 42, "rarity": 1, "cost": 4, "chips": 0, "mult": 0, "x_mult": 1.0, "type": EffectType.ECONOMY, "target": EffectTarget.GLOBAL, "desc": "1 in 2 chance face cards give $2"},
+    "Supernova": {"id": 43, "rarity": 1, "cost": 5, "chips": 0, "mult": 0, "x_mult": 1.0, "type": EffectType.MODIFIER, "target": EffectTarget.GLOBAL, "desc": "+Mult x hand times played"},
+    "Ride the Bus": {"id": 44, "rarity": 1, "cost": 6, "chips": 0, "mult": 1, "x_mult": 1.0, "type": EffectType.SCALING, "target": EffectTarget.GLOBAL, "scaling_inc": 1, "desc": "+1 Mult per hand without face"},
+    "Space Joker": {"id": 45, "rarity": 2, "cost": 5, "chips": 0, "mult": 0, "x_mult": 1.0, "type": EffectType.MODIFIER, "target": EffectTarget.GLOBAL, "desc": "1 in 4 upgrade poker hand"},
+    "Egg": {"id": 46, "rarity": 1, "cost": 4, "chips": 0, "mult": 0, "x_mult": 1.0, "type": EffectType.ECONOMY, "target": EffectTarget.GLOBAL, "desc": "+$3 sell value end of round"},
+    "Burglar": {"id": 47, "rarity": 2, "cost": 6, "chips": 0, "mult": 0, "x_mult": 1.0, "type": EffectType.MODIFIER, "target": EffectTarget.GLOBAL, "desc": "+3 Hands, lose discards"},
+    "Blackboard": {"id": 48, "rarity": 2, "cost": 6, "chips": 0, "mult": 0, "x_mult": 3.0, "type": EffectType.MODIFIER, "target": EffectTarget.GLOBAL, "desc": "X3 if all Spades/Clubs"},
+    "Runner": {"id": 49, "rarity": 1, "cost": 5, "chips": 15, "mult": 0, "x_mult": 1.0, "type": EffectType.SCALING, "target": EffectTarget.GLOBAL, "scaling_inc": 15, "desc": "+15 Chips if Straight"},
+    "Ice Cream": {"id": 50, "rarity": 1, "cost": 5, "chips": 100, "mult": 0, "x_mult": 1.0, "type": EffectType.MODIFIER, "target": EffectTarget.GLOBAL, "desc": "+100 Chips, -5 per hand"},
+    "DNA": {"id": 51, "rarity": 3, "cost": 8, "chips": 0, "mult": 0, "x_mult": 1.0, "type": EffectType.MODIFIER, "target": EffectTarget.GLOBAL, "desc": "1 card hand copies card"},
+    "Splash": {"id": 52, "rarity": 1, "cost": 3, "chips": 0, "mult": 0, "x_mult": 1.0, "type": EffectType.MODIFIER, "target": EffectTarget.GLOBAL, "desc": "All cards count in scoring"},
+    "Blue Joker": {"id": 53, "rarity": 1, "cost": 5, "chips": 2, "mult": 0, "x_mult": 1.0, "type": EffectType.SCALING, "target": EffectTarget.GLOBAL, "scaling_inc": 2, "desc": "+2 Chips per card in deck"},
+    "Sixth Sense": {"id": 54, "rarity": 2, "cost": 6, "chips": 0, "mult": 0, "x_mult": 1.0, "type": EffectType.MODIFIER, "target": EffectTarget.GLOBAL, "desc": "6 creates Spectral card"},
+    "Constellation": {"id": 55, "rarity": 2, "cost": 6, "chips": 0, "mult": 0, "x_mult": 1.1, "type": EffectType.SCALING, "target": EffectTarget.GLOBAL, "scaling_inc": 0.1, "desc": "X0.1 Mult per Planet"},
+    "Hiker": {"id": 56, "rarity": 2, "cost": 5, "chips": 0, "mult": 0, "x_mult": 1.0, "type": EffectType.MODIFIER, "target": EffectTarget.GLOBAL, "desc": "Cards +5 Chips"},
+    "Faceless Joker": {"id": 57, "rarity": 1, "cost": 4, "chips": 0, "mult": 0, "x_mult": 1.0, "type": EffectType.ECONOMY, "target": EffectTarget.GLOBAL, "desc": "$5 if 3+ face discarded"},
+    "Green Joker": {"id": 58, "rarity": 1, "cost": 4, "chips": 0, "mult": 1, "x_mult": 1.0, "type": EffectType.SCALING, "target": EffectTarget.GLOBAL, "desc": "+1 Mult per hand, -1 per discard"},
+    "Superposition": {"id": 59, "rarity": 1, "cost": 4, "chips": 0, "mult": 0, "x_mult": 1.0, "type": EffectType.MODIFIER, "target": EffectTarget.GLOBAL, "desc": "Ace+Straight creates Tarot"},
+    "To Do List": {"id": 60, "rarity": 1, "cost": 4, "chips": 0, "mult": 0, "x_mult": 1.0, "type": EffectType.ECONOMY, "target": EffectTarget.GLOBAL, "desc": "$4 if hand type match"},
+    "Cavendish": {"id": 61, "rarity": 1, "cost": 4, "chips": 0, "mult": 0, "x_mult": 3.0, "type": EffectType.PASSIVE, "target": EffectTarget.GLOBAL, "perishable": True, "desc": "X3 Mult, 1 in 1000 die"},
+    "Card Sharp": {"id": 62, "rarity": 2, "cost": 6, "chips": 0, "mult": 0, "x_mult": 3.0, "type": EffectType.MODIFIER, "target": EffectTarget.GLOBAL, "desc": "X3 if hand played twice"},
+    "Red Card": {"id": 63, "rarity": 1, "cost": 5, "chips": 0, "mult": 3, "x_mult": 1.0, "type": EffectType.SCALING, "target": EffectTarget.GLOBAL, "desc": "+3 Mult per pack skipped"},
+    "Madness": {"id": 64, "rarity": 2, "cost": 7, "chips": 0, "mult": 0, "x_mult": 1.5, "type": EffectType.MODIFIER, "target": EffectTarget.GLOBAL, "desc": "X0.5 Mult, destroy Joker"},
+    "Square Joker": {"id": 65, "rarity": 1, "cost": 4, "chips": 4, "mult": 0, "x_mult": 1.0, "type": EffectType.SCALING, "target": EffectTarget.GLOBAL, "desc": "+4 Chips if 4 cards"},
+    "Séance": {"id": 66, "rarity": 2, "cost": 6, "chips": 0, "mult": 0, "x_mult": 1.0, "type": EffectType.MODIFIER, "target": EffectTarget.GLOBAL, "desc": "Straight Flush creates Spectral"},
+    "Riff-Raff": {"id": 67, "rarity": 1, "cost": 6, "chips": 0, "mult": 0, "x_mult": 1.0, "type": EffectType.MODIFIER, "target": EffectTarget.GLOBAL, "desc": "Create 2 Common Jokers"},
+    "Vampire": {"id": 68, "rarity": 2, "cost": 7, "chips": 0, "mult": 0, "x_mult": 1.1, "type": EffectType.SCALING, "target": EffectTarget.GLOBAL, "scaling_inc": 0.1, "desc": "X0.1 per Enhanced card"},
+    "Shortcut": {"id": 69, "rarity": 2, "cost": 7, "chips": 0, "mult": 0, "x_mult": 1.0, "type": EffectType.MODIFIER, "target": EffectTarget.GLOBAL, "desc": "Straights with gaps"},
+    "Hologram": {"id": 70, "rarity": 2, "cost": 7, "chips": 0, "mult": 0, "x_mult": 1.25, "type": EffectType.SCALING, "target": EffectTarget.GLOBAL, "scaling_inc": 0.25, "desc": "X0.25 per card added"},
+    "Vagabond": {"id": 71, "rarity": 3, "cost": 8, "chips": 0, "mult": 0, "x_mult": 1.0, "type": EffectType.MODIFIER, "target": EffectTarget.GLOBAL, "desc": "Tarot if hand <= $4"},
+    "Baron": {"id": 72, "rarity": 3, "cost": 8, "chips": 0, "mult": 0, "x_mult": 1.5, "type": EffectType.MODIFIER, "target": EffectTarget.GLOBAL, "desc": "X1.5 per King"},
+    "Cloud 9": {"id": 73, "rarity": 2, "cost": 7, "chips": 0, "mult": 0, "x_mult": 1.0, "type": EffectType.ECONOMY, "target": EffectTarget.GLOBAL, "desc": "$1 per 9 in deck"},
+    "Rocket": {"id": 74, "rarity": 2, "cost": 6, "chips": 0, "mult": 0, "x_mult": 1.0, "type": EffectType.ECONOMY, "target": EffectTarget.GLOBAL, "desc": "$1/round, +$2 per boss"},
+    "Obelisk": {"id": 75, "rarity": 3, "cost": 8, "chips": 0, "mult": 0, "x_mult": 1.2, "type": EffectType.SCALING, "target": EffectTarget.GLOBAL, "scaling_inc": 0.2, "desc": "X0.2 per hand without main"},
+    "Midas Mask": {"id": 76, "rarity": 2, "cost": 7, "chips": 0, "mult": 0, "x_mult": 1.0, "type": EffectType.MODIFIER, "target": EffectTarget.GLOBAL, "desc": "Face cards become Gold"},
+    "Luchador": {"id": 77, "rarity": 2, "cost": 5, "chips": 0, "mult": 0, "x_mult": 1.0, "type": EffectType.MODIFIER, "target": EffectTarget.GLOBAL, "desc": "Sell to disable boss"},
+    "Photograph": {"id": 78, "rarity": 1, "cost": 5, "chips": 0, "mult": 0, "x_mult": 2.0, "type": EffectType.MODIFIER, "target": EffectTarget.GLOBAL, "desc": "First face X2 Mult"},
+    "Gift Card": {"id": 79, "rarity": 2, "cost": 6, "chips": 0, "mult": 0, "x_mult": 1.0, "type": EffectType.ECONOMY, "target": EffectTarget.GLOBAL, "desc": "+$1 all cards end round"},
+    "Turtle Bean": {"id": 80, "rarity": 2, "cost": 6, "chips": 0, "mult": 0, "x_mult": 1.0, "type": EffectType.MODIFIER, "target": EffectTarget.GLOBAL, "desc": "+5 hand size, -1/round"},
+    "Erosion": {"id": 81, "rarity": 2, "cost": 6, "chips": 4, "mult": 0, "x_mult": 1.0, "type": EffectType.SCALING, "target": EffectTarget.GLOBAL, "desc": "+4 Chips per card below deck"},
+    "Reserved Parking": {"id": 82, "rarity": 1, "cost": 6, "chips": 0, "mult": 0, "x_mult": 1.0, "type": EffectType.ECONOMY, "target": EffectTarget.GLOBAL, "desc": "1 in 2 face gives $1"},
+    "Mail-In Rebate": {"id": 83, "rarity": 1, "cost": 4, "chips": 0, "mult": 0, "x_mult": 1.0, "type": EffectType.ECONOMY, "target": EffectTarget.GLOBAL, "desc": "$5 per discard of rank"},
+    "To the Moon": {"id": 84, "rarity": 2, "cost": 5, "chips": 0, "mult": 0, "x_mult": 1.0, "type": EffectType.ECONOMY, "target": EffectTarget.GLOBAL, "desc": "+$1 interest per $5"},
+    "Hallucination": {"id": 85, "rarity": 1, "cost": 4, "chips": 0, "mult": 0, "x_mult": 1.0, "type": EffectType.MODIFIER, "target": EffectTarget.GLOBAL, "desc": "1 in 2 pack creates Tarot"},
+    "Fortune Teller": {"id": 86, "rarity": 1, "cost": 6, "chips": 0, "mult": 1, "x_mult": 1.0, "type": EffectType.SCALING, "target": EffectTarget.GLOBAL, "desc": "+1 Mult per Tarot used"},
+    "Juggler": {"id": 87, "rarity": 1, "cost": 4, "chips": 0, "mult": 0, "x_mult": 1.0, "type": EffectType.MODIFIER, "target": EffectTarget.GLOBAL, "desc": "+1 hand size"},
+    "Drunkard": {"id": 88, "rarity": 1, "cost": 4, "chips": 0, "mult": 0, "x_mult": 1.0, "type": EffectType.MODIFIER, "target": EffectTarget.GLOBAL, "desc": "+1 discard"},
+    "Stone Joker": {"id": 89, "rarity": 2, "cost": 6, "chips": 25, "mult": 0, "x_mult": 1.0, "type": EffectType.SCALING, "target": EffectTarget.GLOBAL, "desc": "+25 Chips per Stone"},
+    "Golden Joker": {"id": 90, "rarity": 1, "cost": 6, "chips": 0, "mult": 0, "x_mult": 1.0, "type": EffectType.ECONOMY, "target": EffectTarget.GLOBAL, "desc": "+$4 end of round"},
+    "Lucky Cat": {"id": 91, "rarity": 2, "cost": 6, "chips": 0, "mult": 0, "x_mult": 1.25, "type": EffectType.SCALING, "target": EffectTarget.GLOBAL, "scaling_inc": 0.25, "desc": "X0.25 per Lucky trigger"},
+    "Baseball Card": {"id": 92, "rarity": 3, "cost": 8, "chips": 0, "mult": 0, "x_mult": 1.5, "type": EffectType.MODIFIER, "target": EffectTarget.GLOBAL, "desc": "X1.5 per Uncommon"},
+    "Bull": {"id": 93, "rarity": 2, "cost": 6, "chips": 2, "mult": 0, "x_mult": 1.0, "type": EffectType.MODIFIER, "target": EffectTarget.GLOBAL, "desc": "+2 Chips per $1"},
+    "Diet Cola": {"id": 94, "rarity": 2, "cost": 6, "chips": 0, "mult": 0, "x_mult": 1.0, "type": EffectType.MODIFIER, "target": EffectTarget.GLOBAL, "desc": "Sell for free Double Tag"},
+    "Trading Card": {"id": 95, "rarity": 2, "cost": 6, "chips": 0, "mult": 0, "x_mult": 1.0, "type": EffectType.ECONOMY, "target": EffectTarget.GLOBAL, "desc": "1 discard destroys, +$3"},
+    "Flash Card": {"id": 96, "rarity": 2, "cost": 5, "chips": 0, "mult": 2, "x_mult": 1.0, "type": EffectType.SCALING, "target": EffectTarget.GLOBAL, "desc": "+2 Mult per reroll"},
+    "Popcorn": {"id": 97, "rarity": 1, "cost": 5, "chips": 0, "mult": 20, "x_mult": 1.0, "type": EffectType.MODIFIER, "target": EffectTarget.GLOBAL, "desc": "+20 Mult, -4/round"},
+    "Spare Trousers": {"id": 98, "rarity": 2, "cost": 6, "chips": 0, "mult": 2, "x_mult": 1.0, "type": EffectType.HAND_BASED, "target": EffectTarget.GLOBAL, "hand_req": "TWO_PAIR", "desc": "+2 Mult if Two Pair"},
+    "Ancient Joker": {"id": 99, "rarity": 3, "cost": 8, "chips": 0, "mult": 0, "x_mult": 1.5, "type": EffectType.MODIFIER, "target": EffectTarget.GLOBAL, "desc": "X1.5 for suit"},
+    "Ramen": {"id": 100, "rarity": 2, "cost": 6, "chips": 0, "mult": 0, "x_mult": 2.0, "type": EffectType.MODIFIER, "target": EffectTarget.GLOBAL, "desc": "X2 Mult, -0.01 per discard"},
+    "Walkie Talkie": {"id": 101, "rarity": 1, "cost": 4, "chips": 10, "mult": 4, "x_mult": 1.0, "type": EffectType.SUIT_BASED, "target": EffectTarget.PLAYED_CARDS, "desc": "+10 Chips/+4 Mult for 10/4"},
+    "Seltzer": {"id": 102, "rarity": 2, "cost": 6, "chips": 0, "mult": 0, "x_mult": 1.0, "type": EffectType.MODIFIER, "target": EffectTarget.GLOBAL, "desc": "Retrigger 10 hands"},
+    "Castle": {"id": 103, "rarity": 2, "cost": 6, "chips": 3, "mult": 0, "x_mult": 1.0, "type": EffectType.SCALING, "target": EffectTarget.GLOBAL, "desc": "+3 Chips per suit discard"},
+    "Smiley Face": {"id": 104, "rarity": 1, "cost": 4, "chips": 0, "mult": 5, "x_mult": 1.0, "type": EffectType.SUIT_BASED, "target": EffectTarget.PLAYED_CARDS, "desc": "+5 Mult for face cards"},
+    "Campfire": {"id": 105, "rarity": 3, "cost": 9, "chips": 0, "mult": 0, "x_mult": 1.25, "type": EffectType.SCALING, "target": EffectTarget.GLOBAL, "scaling_inc": 0.25, "desc": "X0.25 per card sold"},
+    "Golden Ticket": {"id": 106, "rarity": 1, "cost": 5, "chips": 0, "mult": 0, "x_mult": 1.0, "type": EffectType.ECONOMY, "target": EffectTarget.GLOBAL, "desc": "$4 for Gold cards"},
+    "Mr. Bones": {"id": 107, "rarity": 2, "cost": 5, "chips": 0, "mult": 0, "x_mult": 1.0, "type": EffectType.MODIFIER, "target": EffectTarget.GLOBAL, "desc": "Prevent death if 25%"},
+    "Acrobat": {"id": 108, "rarity": 2, "cost": 6, "chips": 0, "mult": 0, "x_mult": 3.0, "type": EffectType.MODIFIER, "target": EffectTarget.GLOBAL, "desc": "X3 final hand"},
+    "Sock and Buskin": {"id": 109, "rarity": 2, "cost": 6, "chips": 0, "mult": 0, "x_mult": 1.0, "type": EffectType.MODIFIER, "target": EffectTarget.GLOBAL, "desc": "Retrigger face cards"},
+    "Swashbuckler": {"id": 110, "rarity": 1, "cost": 4, "chips": 0, "mult": 1, "x_mult": 1.0, "type": EffectType.SCALING, "target": EffectTarget.GLOBAL, "desc": "+Mult x sell values"},
+    "Troubadour": {"id": 111, "rarity": 2, "cost": 6, "chips": 0, "mult": 0, "x_mult": 1.0, "type": EffectType.MODIFIER, "target": EffectTarget.GLOBAL, "desc": "+2 hand, -1 consumable"},
+    "Certificate": {"id": 112, "rarity": 2, "cost": 6, "chips": 0, "mult": 0, "x_mult": 1.0, "type": EffectType.MODIFIER, "target": EffectTarget.GLOBAL, "desc": "Random card with seal"},
+    "Smeared Joker": {"id": 113, "rarity": 2, "cost": 7, "chips": 0, "mult": 0, "x_mult": 1.0, "type": EffectType.MODIFIER, "target": EffectTarget.GLOBAL, "desc": "H=D, S=C"},
+    "Throwback": {"id": 114, "rarity": 2, "cost": 6, "chips": 0, "mult": 0, "x_mult": 1.25, "type": EffectType.SCALING, "target": EffectTarget.GLOBAL, "scaling_inc": 0.25, "desc": "X0.25 per blind skip"},
+    "Hanging Chad": {"id": 115, "rarity": 1, "cost": 4, "chips": 0, "mult": 0, "x_mult": 1.0, "type": EffectType.MODIFIER, "target": EffectTarget.GLOBAL, "desc": "Retrigger first card 2x"},
+    "Rough Gem": {"id": 116, "rarity": 2, "cost": 7, "chips": 0, "mult": 0, "x_mult": 1.0, "type": EffectType.ECONOMY, "target": EffectTarget.GLOBAL, "desc": "$1 for Diamonds"},
+    "Bloodstone": {"id": 117, "rarity": 2, "cost": 7, "chips": 0, "mult": 0, "x_mult": 1.5, "type": EffectType.MODIFIER, "target": EffectTarget.GLOBAL, "desc": "1 in 2 Hearts X1.5"},
+    "Arrowhead": {"id": 118, "rarity": 2, "cost": 7, "chips": 50, "mult": 0, "x_mult": 1.0, "type": EffectType.SUIT_BASED, "target": EffectTarget.PLAYED_CARDS, "suit_req": 2, "desc": "+50 Chips for Spades"},
+    "Onyx Agate": {"id": 119, "rarity": 2, "cost": 7, "chips": 0, "mult": 7, "x_mult": 1.0, "type": EffectType.SUIT_BASED, "target": EffectTarget.PLAYED_CARDS, "suit_req": 0, "desc": "+7 Mult for Clubs"},
+    "Glass Joker": {"id": 120, "rarity": 2, "cost": 6, "chips": 0, "mult": 0, "x_mult": 1.75, "type": EffectType.SCALING, "target": EffectTarget.GLOBAL, "scaling_inc": 0.75, "desc": "X0.75 per Glass destroyed"},
+    "Showman": {"id": 121, "rarity": 2, "cost": 5, "chips": 0, "mult": 0, "x_mult": 1.0, "type": EffectType.MODIFIER, "target": EffectTarget.GLOBAL, "desc": "Cards may appear multiple"},
+    "Flower Pot": {"id": 122, "rarity": 2, "cost": 6, "chips": 0, "mult": 0, "x_mult": 3.0, "type": EffectType.MODIFIER, "target": EffectTarget.GLOBAL, "desc": "X3 if all 4 suits"},
+    "Blueprint": {"id": 123, "rarity": 3, "cost": 10, "chips": 0, "mult": 0, "x_mult": 1.0, "type": EffectType.COPY, "target": EffectTarget.RIGHT_JOKER, "desc": "Copy right Joker"},
+    "Wee Joker": {"id": 124, "rarity": 3, "cost": 8, "chips": 8, "mult": 0, "x_mult": 1.0, "type": EffectType.SCALING, "target": EffectTarget.GLOBAL, "desc": "+8 Chips per 2 scored"},
+    "Merry Andy": {"id": 125, "rarity": 2, "cost": 7, "chips": 0, "mult": 0, "x_mult": 1.0, "type": EffectType.MODIFIER, "target": EffectTarget.GLOBAL, "desc": "+3 discards, -1 hand"},
+    "Oops! All 6s": {"id": 126, "rarity": 2, "cost": 4, "chips": 0, "mult": 0, "x_mult": 1.0, "type": EffectType.MODIFIER, "target": EffectTarget.GLOBAL, "desc": "Double all odds"},
+    "The Idol": {"id": 127, "rarity": 2, "cost": 6, "chips": 0, "mult": 0, "x_mult": 2.0, "type": EffectType.MODIFIER, "target": EffectTarget.GLOBAL, "desc": "X2 for rank/suit"},
+    "Seeing Double": {"id": 128, "rarity": 2, "cost": 6, "chips": 0, "mult": 0, "x_mult": 2.0, "type": EffectType.MODIFIER, "target": EffectTarget.GLOBAL, "desc": "X2 if Club + other suit"},
+    "Matador": {"id": 129, "rarity": 2, "cost": 7, "chips": 0, "mult": 0, "x_mult": 1.0, "type": EffectType.ECONOMY, "target": EffectTarget.GLOBAL, "desc": "$8 if boss ability"},
+    "Hit the Road": {"id": 130, "rarity": 3, "cost": 8, "chips": 0, "mult": 0, "x_mult": 1.5, "type": EffectType.SCALING, "target": EffectTarget.GLOBAL, "scaling_inc": 0.5, "desc": "X0.5 per Jack discard"},
+    "The Duo": {"id": 131, "rarity": 3, "cost": 8, "chips": 0, "mult": 0, "x_mult": 2.0, "type": EffectType.HAND_BASED, "target": EffectTarget.GLOBAL, "hand_req": "PAIR", "desc": "X2 if Pair"},
+    "The Trio": {"id": 132, "rarity": 3, "cost": 8, "chips": 0, "mult": 0, "x_mult": 3.0, "type": EffectType.HAND_BASED, "target": EffectTarget.GLOBAL, "hand_req": "THREE_OF_A_KIND", "desc": "X3 if Three of a Kind"},
+    "The Family": {"id": 133, "rarity": 3, "cost": 8, "chips": 0, "mult": 0, "x_mult": 4.0, "type": EffectType.HAND_BASED, "target": EffectTarget.GLOBAL, "hand_req": "FOUR_OF_A_KIND", "desc": "X4 if Four of a Kind"},
+    "The Order": {"id": 134, "rarity": 3, "cost": 8, "chips": 0, "mult": 0, "x_mult": 3.0, "type": EffectType.HAND_BASED, "target": EffectTarget.GLOBAL, "hand_req": "STRAIGHT", "desc": "X3 if Straight"},
+    "The Tribe": {"id": 135, "rarity": 3, "cost": 8, "chips": 0, "mult": 0, "x_mult": 2.0, "type": EffectType.HAND_BASED, "target": EffectTarget.GLOBAL, "hand_req": "FLUSH", "desc": "X2 if Flush"},
+    "Stuntman": {"id": 136, "rarity": 3, "cost": 7, "chips": 250, "mult": 0, "x_mult": 1.0, "type": EffectType.MODIFIER, "target": EffectTarget.GLOBAL, "desc": "+250 Chips, -2 hand"},
+    "Invisible Joker": {"id": 137, "rarity": 3, "cost": 8, "chips": 0, "mult": 0, "x_mult": 1.0, "type": EffectType.MODIFIER, "target": EffectTarget.GLOBAL, "desc": "2 rounds duplicate"},
+    "Brainstorm": {"id": 138, "rarity": 3, "cost": 10, "chips": 0, "mult": 0, "x_mult": 1.0, "type": EffectType.COPY, "target": EffectTarget.LEFT_JOKER, "desc": "Copy left Joker"},
+    "Satellite": {"id": 139, "rarity": 2, "cost": 6, "chips": 0, "mult": 0, "x_mult": 1.0, "type": EffectType.ECONOMY, "target": EffectTarget.GLOBAL, "desc": "$1 per Planet used"},
+    "Shoot the Moon": {"id": 140, "rarity": 1, "cost": 5, "chips": 0, "mult": 13, "x_mult": 1.0, "type": EffectType.MODIFIER, "target": EffectTarget.GLOBAL, "desc": "+13 Mult per Queen"},
+    "Driver's License": {"id": 141, "rarity": 3, "cost": 7, "chips": 0, "mult": 0, "x_mult": 3.0, "type": EffectType.MODIFIER, "target": EffectTarget.GLOBAL, "desc": "X3 if 16+ Enhanced"},
+    "Cartomancer": {"id": 142, "rarity": 2, "cost": 6, "chips": 0, "mult": 0, "x_mult": 1.0, "type": EffectType.MODIFIER, "target": EffectTarget.GLOBAL, "desc": "Create Tarot on blind"},
+    "Astronomer": {"id": 143, "rarity": 2, "cost": 8, "chips": 0, "mult": 0, "x_mult": 1.0, "type": EffectType.MODIFIER, "target": EffectTarget.GLOBAL, "desc": "Planets/Packs free"},
+    "Burnt Joker": {"id": 144, "rarity": 3, "cost": 8, "chips": 0, "mult": 0, "x_mult": 1.0, "type": EffectType.MODIFIER, "target": EffectTarget.GLOBAL, "desc": "Upgrade first discard"},
+    "Bootstraps": {"id": 145, "rarity": 2, "cost": 7, "chips": 0, "mult": 2, "x_mult": 1.0, "type": EffectType.MODIFIER, "target": EffectTarget.GLOBAL, "desc": "+2 Mult per $5"},
+    "Canio": {"id": 146, "rarity": 4, "cost": 0, "chips": 0, "mult": 0, "x_mult": 1.0, "type": EffectType.SCALING, "target": EffectTarget.GLOBAL, "desc": "X1 per face destroyed"},
+    "Triboulet": {"id": 147, "rarity": 4, "cost": 0, "chips": 0, "mult": 0, "x_mult": 2.0, "type": EffectType.SUIT_BASED, "target": EffectTarget.PLAYED_CARDS, "desc": "X2 for Kings/Queens"},
+    "Yorick": {"id": 148, "rarity": 4, "cost": 0, "chips": 0, "mult": 0, "x_mult": 1.0, "type": EffectType.SCALING, "target": EffectTarget.GLOBAL, "scaling_inc": 1, "desc": "X1 per 23 discards"},
+    "Chicot": {"id": 149, "rarity": 4, "cost": 0, "chips": 0, "mult": 0, "x_mult": 1.0, "type": EffectType.MODIFIER, "target": EffectTarget.GLOBAL, "desc": "Disable boss blind"},
+    "Perkeo": {"id": 150, "rarity": 4, "cost": 0, "chips": 0, "mult": 0, "x_mult": 1.0, "type": EffectType.MODIFIER, "target": EffectTarget.GLOBAL, "desc": "Copy consumable"},
 }
-
-# --- ADDITIONAL JOKER DEFINITIONS FOR MODIFIERS ---
-# Add these to JOKER_DEFINITIONS for completeness
-JOKER_DEFINITIONS.update({
-    "Juggler": {
-        "id": 90, "rarity": 1, "cost": 4,
-        "chips": 0, "mult": 0, "x_mult": 1.0,
-        "type": EffectType.MODIFIER, "target": EffectTarget.GLOBAL,
-        "desc": "+1 Hand Size"
-    },
-    "Troubadour": {
-        "id": 91, "rarity": 2, "cost": 6,
-        "chips": 0, "mult": 0, "x_mult": 1.0,
-        "type": EffectType.MODIFIER, "target": EffectTarget.GLOBAL,
-        "desc": "+2 Hand Size, -1 Consumable Slot"
-    },
-    "Gluttonous Joker": {
-        "id": 92, "rarity": 2, "cost": 5,
-        "chips": 0, "mult": 0, "x_mult": 1.0,
-        "type": EffectType.MODIFIER, "target": EffectTarget.GLOBAL,
-        "desc": "+2 Consumable Slots"
-    },
-    "Drunkard": {
-        "id": 93, "rarity": 1, "cost": 4,
-        "chips": 0, "mult": 0, "x_mult": 1.0,
-        "type": EffectType.MODIFIER, "target": EffectTarget.GLOBAL,
-        "desc": "+1 Discard, -1 Hand Size"
-    },
-    "Turtle Bean": {
-        "id": 94, "rarity": 2, "cost": 6,
-        "chips": 0, "mult": 0, "x_mult": 1.0,
-        "type": EffectType.MODIFIER, "target": EffectTarget.GLOBAL,
-        "desc": "+5 Hand Size (decreases each round)"
-    },
-    "Stuntman": {
-        "id": 95, "rarity": 2, "cost": 7,
-        "chips": 250, "mult": 0, "x_mult": 1.0,
-        "type": EffectType.MODIFIER, "target": EffectTarget.GLOBAL,
-        "desc": "+250 Chips, -2 Hand Size"
-    }
-})
 
 class Joker:
     def __init__(self, name, edition=0):
