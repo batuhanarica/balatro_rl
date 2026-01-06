@@ -70,7 +70,7 @@ venv\Scripts\activate     # Windows
 
 3. Install dependencies:
 ```bash
-pip install gymnasium numpy torch stable-baselines3 sb3-contrib pandas matplotlib
+pip install -r requirements.txt
 ```
 
 ## Usage
