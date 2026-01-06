@@ -248,33 +248,38 @@ CONSUMABLE_DEFINITIONS = {
         "action": "copy_joker_destroy_others",
         "desc": "Create copy of random Joker, destroy all others"
     },
-    "Hex": {
+    "Deja Vu": {
         "id": 111, "type": ItemType.SPECTRAL, "cost": 4,
+        "action": "add_seal", "seal": "red", "targets": 1,
+        "desc": "Add Red Seal to 1 card"
+    },
+    "Hex": {
+        "id": 112, "type": ItemType.SPECTRAL, "cost": 4,
         "action": "add_polychrome_destroy_others",
         "desc": "Add Polychrome to random Joker, destroy all others"
     },
     "Trance": {
-        "id": 112, "type": ItemType.SPECTRAL, "cost": 4,
+        "id": 113, "type": ItemType.SPECTRAL, "cost": 4,
         "action": "add_seal", "seal": "blue", "targets": 1,
         "desc": "Add Blue Seal to 1 card"
     },
     "Medium": {
-        "id": 113, "type": ItemType.SPECTRAL, "cost": 4,
+        "id": 114, "type": ItemType.SPECTRAL, "cost": 4,
         "action": "add_seal", "seal": "purple", "targets": 1,
         "desc": "Add Purple Seal to 1 card"
     },
     "Cryptid": {
-        "id": 114, "type": ItemType.SPECTRAL, "cost": 4,
+        "id": 115, "type": ItemType.SPECTRAL, "cost": 4,
         "action": "duplicate_card", "targets": 1,
         "desc": "Create 2 copies of 1 card in hand"
     },
     "The Soul": {
-        "id": 115, "type": ItemType.SPECTRAL, "cost": 4,
+        "id": 116, "type": ItemType.SPECTRAL, "cost": 4,
         "action": "spawn_legendary_joker",
         "desc": "Creates a Legendary Joker"
     },
     "Black Hole": {
-        "id": 116, "type": ItemType.SPECTRAL, "cost": 4,
+        "id": 117, "type": ItemType.SPECTRAL, "cost": 4,
         "action": "level_all_hands",
         "desc": "Level up all poker hands by 1"
     }
