@@ -960,7 +960,7 @@ def test_plot_function():
     plot_results(log_path="nonexistent_file_12345.csv", save_path="/tmp/test.png")
     print("  Handles missing file gracefully")
     
-    print("\n  Plotting Tests Complete!"))
+    print("\n  Plotting Tests Complete!")
 
 
 def run_timeout_tests():
@@ -1031,7 +1031,7 @@ def test_action_mask():
     print("\n11.5 Testing shop actions disabled during gameplay:")
     assert_val("ActionMask", "Buy disabled during gameplay", mask[82], 0)
     assert_val("ActionMask", "Reroll disabled during gameplay", mask[92], 0)
-    print("  Shop actions disabled during gameplay"))
+    print("  Shop actions disabled during gameplay")
     # 11.6 Test at least one action is always valid
     print("\n11.6 Testing fallback (always some valid action):")
     valid_count = np.sum(mask)

@@ -4,7 +4,7 @@ import numpy as np
 from deck_manager import DeckManager
 from scoring_engine import ScoringEngine
 from jokers import Joker
-from shop_manager import ShopManager, Consumable, calculate_dynamic_limits
+from shop_manager import ShopManager, Consumable, VoucherManager, calculate_dynamic_limits
 from consumable_handler import consumable_handler, ConsumableContext
 
 # Deck configurations defining starting stats and special rules for each deck type
@@ -252,8 +252,16 @@ class BalatroEnv(gym.Env):
         # Start with one basic Joker to make early ante beatable
         self.jokers.append(Joker("Joker"))
         
+        # Voucher Manager (tracks owned vouchers and their effects)
+        self.voucher_manager = VoucherManager()
+        
+        # Apply starting vouchers from deck config
+        starting_vouchers = self.current_deck_stats.get("starting_vouchers", [])
+        for voucher_name in starting_vouchers:
+            self.voucher_manager.purchase(voucher_name)
+        
         # Shop Manager (handles shop state and vectorization)
-        self.shop_manager = ShopManager()
+        self.shop_manager = ShopManager(self.voucher_manager)
         
         # Dynamic limits (recalculated every step)
         self.effective_limits = self._recalculate_limits()
@@ -295,8 +303,16 @@ class BalatroEnv(gym.Env):
         
         # 5. Reset Round State
         stats = self.current_deck_stats
-        self.hands_left = stats["hands"]
-        self.discards_left = stats["discards"]
+        base_hands = stats["hands"]
+        base_discards = stats["discards"]
+        
+        # Apply voucher bonuses for hands and discards
+        if hasattr(self, 'voucher_manager'):
+            base_hands += self.voucher_manager.get_hands_bonus()
+            base_discards += self.voucher_manager.get_discards_bonus()
+        
+        self.hands_left = base_hands
+        self.discards_left = base_discards
         self.current_score = 0
         self.selected_indices = []
         
@@ -309,7 +325,7 @@ class BalatroEnv(gym.Env):
 
     def _recalculate_limits(self) -> dict:
         """
-        Recalculate current game limits based on jokers and consumables.
+        Recalculate current game limits based on jokers, consumables, and vouchers.
         
         Called every step to ensure that selling items immediately removes
         their bonuses. This prevents state persistence issues.
@@ -323,9 +339,20 @@ class BalatroEnv(gym.Env):
             self.consumables
         )
         
+        # Apply voucher bonuses
+        if hasattr(self, 'voucher_manager'):
+            limits["joker_slots"] += self.voucher_manager.get_joker_slots_bonus()
+            limits["consumable_slots"] += self.voucher_manager.get_consumable_slots_bonus()
+            limits["hand_size"] += self.voucher_manager.get_hand_size_bonus()
+        
         # Apply permanent hand size penalties (from Ouija, Ectoplasm, etc.)
         if hasattr(self, 'hand_size_penalty'):
             limits["hand_size"] = max(1, limits["hand_size"] - self.hand_size_penalty)
+        
+        # Enforce global limits
+        limits["joker_slots"] = max(1, min(limits["joker_slots"], 20))
+        limits["consumable_slots"] = max(0, min(limits["consumable_slots"], 20))
+        limits["hand_size"] = max(1, min(limits["hand_size"], 20))
         
         return limits
 
@@ -362,8 +389,18 @@ class BalatroEnv(gym.Env):
         self.consumables = []  # Clear consumables
         self.hand_size_penalty = 0  # Reset permanent penalties (Ouija, etc.)
         
-        # Reset shop state
-        self.shop_manager = ShopManager()
+        # Reset voucher manager and apply starting vouchers
+        self.voucher_manager.reset()
+        starting_vouchers = stats.get("starting_vouchers", [])
+        for voucher_name in starting_vouchers:
+            self.voucher_manager.purchase(voucher_name)
+        
+        # Apply voucher bonuses to starting hands/discards
+        self.hands_left += self.voucher_manager.get_hands_bonus()
+        self.discards_left += self.voucher_manager.get_discards_bonus()
+        
+        # Reset shop state with voucher manager
+        self.shop_manager = ShopManager(self.voucher_manager)
         
         # Reset consumable handler state (last used tarot)
         consumable_handler.last_used_name = None
@@ -686,6 +723,23 @@ class BalatroEnv(gym.Env):
             else:
                 reward = -0.1  # Haven't beaten current blind yet
 
+        # Buy voucher (action 96)
+        elif action == 96:
+            if not self.shop_manager.is_open:
+                reward = -0.1  # Shop not open
+            elif self.shop_manager.shop_voucher is None:
+                reward = -0.05  # No voucher available
+            else:
+                success, new_money = self.shop_manager.purchase_voucher(self.money)
+                if success:
+                    self.money = new_money
+                    # Recalculate limits since voucher may affect slots
+                    self.effective_limits = self._recalculate_limits()
+                    print(f"Bought voucher! Now have {len(self.voucher_manager.owned_vouchers)} vouchers")
+                    reward = 2.0  # Vouchers are very valuable
+                else:
+                    reward = -0.05  # Can't afford voucher
+
         # Timeout check (harsh penalty to prevent infinite loops)
         if self.current_step >= self.max_steps:
             truncated = True
@@ -817,11 +871,22 @@ class BalatroEnv(gym.Env):
             affordable_items = 0
             for i, item in enumerate(shop_items):
                 if item is not None and i < 10:
-                    # ShopItem uses 'cost' not 'price'
-                    item_cost = item.cost if hasattr(item, 'cost') else 999
-                    if item_cost <= self.money:
+                    # ShopItem uses 'cost' not 'price', apply discount
+                    item_cost = self.shop_manager.get_discounted_cost(
+                        item.cost if hasattr(item, 'cost') else 999
+                    )
+                    if item_cost <= self.money and not item.is_sold:
                         mask[82 + i] = 1
                         affordable_items += 1
+            
+            # Buy voucher (96): Valid if voucher available and affordable
+            if self.shop_manager.shop_voucher is not None:
+                voucher_cost = self.shop_manager.get_discounted_cost(
+                    self.shop_manager.shop_voucher.cost
+                )
+                if voucher_cost <= self.money:
+                    mask[96] = 1
+                    affordable_items += 1
             
             # Reroll (92): Valid if enough money
             if self.money >= self.shop_manager.reroll_cost:

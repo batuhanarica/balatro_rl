@@ -16,6 +16,205 @@ class ItemType(IntEnum):
     BOOSTER = 6
 
 
+# --- VOUCHER DEFINITIONS ---
+# All 32 vouchers (16 pairs: base + upgraded)
+# Base vouchers cost $10, Upgraded cost $10
+# Upgraded vouchers require the base voucher to be owned
+VOUCHER_DEFINITIONS = {
+    # --- SHOP SLOTS ---
+    "Overstock": {
+        "id": 1, "tier": 1, "cost": 10, "requires": None,
+        "effect": "shop_slots", "value": 1,
+        "desc": "+1 card slot in shop (to 3)"
+    },
+    "Overstock Plus": {
+        "id": 2, "tier": 2, "cost": 10, "requires": "Overstock",
+        "effect": "shop_slots", "value": 1,
+        "desc": "+1 card slot in shop (to 4)"
+    },
+    
+    # --- SHOP DISCOUNT ---
+    "Clearance Sale": {
+        "id": 3, "tier": 1, "cost": 10, "requires": None,
+        "effect": "shop_discount", "value": 0.25,
+        "desc": "All cards/packs 25% off"
+    },
+    "Liquidation": {
+        "id": 4, "tier": 2, "cost": 10, "requires": "Clearance Sale",
+        "effect": "shop_discount", "value": 0.25,
+        "desc": "All cards/packs 50% off total"
+    },
+    
+    # --- EDITION APPEARANCE ---
+    "Hone": {
+        "id": 5, "tier": 1, "cost": 10, "requires": None,
+        "effect": "edition_rate", "value": 2.0,
+        "desc": "Foil/Holo/Poly appear 2X more"
+    },
+    "Glow Up": {
+        "id": 6, "tier": 2, "cost": 10, "requires": "Hone",
+        "effect": "edition_rate", "value": 2.0,
+        "desc": "Foil/Holo/Poly appear 4X more"
+    },
+    
+    # --- REROLL COST ---
+    "Reroll Surplus": {
+        "id": 7, "tier": 1, "cost": 10, "requires": None,
+        "effect": "reroll_discount", "value": 2,
+        "desc": "Rerolls cost $2 less"
+    },
+    "Reroll Glut": {
+        "id": 8, "tier": 2, "cost": 10, "requires": "Reroll Surplus",
+        "effect": "reroll_discount", "value": 2,
+        "desc": "Rerolls cost $4 less total"
+    },
+    
+    # --- CONSUMABLE SLOTS ---
+    "Crystal Ball": {
+        "id": 9, "tier": 1, "cost": 10, "requires": None,
+        "effect": "consumable_slots", "value": 1,
+        "desc": "+1 consumable slot"
+    },
+    "Omen Globe": {
+        "id": 10, "tier": 2, "cost": 10, "requires": "Crystal Ball",
+        "effect": "spectral_in_arcana", "value": 0.2,
+        "desc": "Spectral can appear in Arcana Packs"
+    },
+    
+    # --- TELESCOPE/OBSERVATORY ---
+    "Telescope": {
+        "id": 11, "tier": 1, "cost": 10, "requires": None,
+        "effect": "celestial_targeting", "value": 1,
+        "desc": "Celestial Packs contain most played hand Planet"
+    },
+    "Observatory": {
+        "id": 12, "tier": 2, "cost": 10, "requires": "Telescope",
+        "effect": "planet_mult", "value": 1.5,
+        "desc": "Held Planet cards give X1.5 Mult"
+    },
+    
+    # --- HANDS PER ROUND ---
+    "Grabber": {
+        "id": 13, "tier": 1, "cost": 10, "requires": None,
+        "effect": "hands_per_round", "value": 1,
+        "desc": "+1 hand per round"
+    },
+    "Nacho Tong": {
+        "id": 14, "tier": 2, "cost": 10, "requires": "Grabber",
+        "effect": "hands_per_round", "value": 1,
+        "desc": "+2 hands per round total"
+    },
+    
+    # --- DISCARDS PER ROUND ---
+    "Wasteful": {
+        "id": 15, "tier": 1, "cost": 10, "requires": None,
+        "effect": "discards_per_round", "value": 1,
+        "desc": "+1 discard per round"
+    },
+    "Recyclomancy": {
+        "id": 16, "tier": 2, "cost": 10, "requires": "Wasteful",
+        "effect": "discards_per_round", "value": 1,
+        "desc": "+2 discards per round total"
+    },
+    
+    # --- TAROT FREQUENCY ---
+    "Tarot Merchant": {
+        "id": 17, "tier": 1, "cost": 10, "requires": None,
+        "effect": "tarot_rate", "value": 2.0,
+        "desc": "Tarot cards appear 2X in shop"
+    },
+    "Tarot Tycoon": {
+        "id": 18, "tier": 2, "cost": 10, "requires": "Tarot Merchant",
+        "effect": "tarot_rate", "value": 2.0,
+        "desc": "Tarot cards appear 4X in shop"
+    },
+    
+    # --- PLANET FREQUENCY ---
+    "Planet Merchant": {
+        "id": 19, "tier": 1, "cost": 10, "requires": None,
+        "effect": "planet_rate", "value": 2.0,
+        "desc": "Planet cards appear 2X in shop"
+    },
+    "Planet Tycoon": {
+        "id": 20, "tier": 2, "cost": 10, "requires": "Planet Merchant",
+        "effect": "planet_rate", "value": 2.0,
+        "desc": "Planet cards appear 4X in shop"
+    },
+    
+    # --- INTEREST CAP ---
+    "Seed Money": {
+        "id": 21, "tier": 1, "cost": 10, "requires": None,
+        "effect": "interest_cap", "value": 10,
+        "desc": "Interest cap raised to $10"
+    },
+    "Money Tree": {
+        "id": 22, "tier": 2, "cost": 10, "requires": "Seed Money",
+        "effect": "interest_cap", "value": 20,
+        "desc": "Interest cap raised to $20"
+    },
+    
+    # --- BLANK/ANTIMATTER ---
+    "Blank": {
+        "id": 23, "tier": 1, "cost": 10, "requires": None,
+        "effect": "none", "value": 0,
+        "desc": "Does nothing?"
+    },
+    "Antimatter": {
+        "id": 24, "tier": 2, "cost": 10, "requires": "Blank",
+        "effect": "joker_slots", "value": 1,
+        "desc": "+1 Joker slot"
+    },
+    
+    # --- PLAYING CARDS IN SHOP ---
+    "Magic Trick": {
+        "id": 25, "tier": 1, "cost": 10, "requires": None,
+        "effect": "cards_in_shop", "value": 1,
+        "desc": "Playing cards can be bought in shop"
+    },
+    "Illusion": {
+        "id": 26, "tier": 2, "cost": 10, "requires": "Magic Trick",
+        "effect": "enhanced_cards_in_shop", "value": 1,
+        "desc": "Shop cards may have Enhancement/Edition"
+    },
+    
+    # --- ANTE REDUCTION ---
+    "Hieroglyph": {
+        "id": 27, "tier": 1, "cost": 10, "requires": None,
+        "effect": "ante_reduction", "value": 1,
+        "desc": "-1 Ante, -1 hand per round"
+    },
+    "Petroglyph": {
+        "id": 28, "tier": 2, "cost": 10, "requires": "Hieroglyph",
+        "effect": "ante_reduction", "value": 1,
+        "desc": "-2 Ante total, -1 discard per round"
+    },
+    
+    # --- BOSS BLIND REROLL ---
+    "Director's Cut": {
+        "id": 29, "tier": 1, "cost": 10, "requires": None,
+        "effect": "boss_reroll", "value": 1,
+        "desc": "Reroll Boss Blind 1 time, $10"
+    },
+    "Retcon": {
+        "id": 30, "tier": 2, "cost": 10, "requires": "Director's Cut",
+        "effect": "boss_reroll_unlimited", "value": 1,
+        "desc": "Reroll Boss Blind unlimited, $10"
+    },
+    
+    # --- HAND SIZE ---
+    "Paint Brush": {
+        "id": 31, "tier": 1, "cost": 10, "requires": None,
+        "effect": "hand_size", "value": 1,
+        "desc": "+1 hand size"
+    },
+    "Palette": {
+        "id": 32, "tier": 2, "cost": 10, "requires": "Paint Brush",
+        "effect": "hand_size", "value": 1,
+        "desc": "+2 hand size total"
+    },
+}
+
+
 # --- CONSUMABLE DEFINITIONS ---
 CONSUMABLE_DEFINITIONS = {
     # --- TAROT CARDS ---
@@ -352,6 +551,242 @@ class Consumable:
         return f"<{self.name}>"
 
 
+class Voucher:
+    """
+    Represents a voucher that provides permanent effects for the run.
+    Vouchers are purchased from the shop and cannot be sold.
+    
+    Attributes:
+        name: Voucher name (key in VOUCHER_DEFINITIONS)
+        id: Unique identifier
+        tier: 1 for base, 2 for upgraded
+        cost: Purchase price ($10 for all)
+        effect: Type of effect this voucher provides
+        value: Numerical value of the effect
+        requires: Name of base voucher required (for tier 2)
+    """
+    
+    def __init__(self, name: str):
+        self.name = name
+        
+        stats = VOUCHER_DEFINITIONS.get(name, {
+            "id": 0, "tier": 1, "cost": 10, "requires": None,
+            "effect": "none", "value": 0, "desc": "Unknown"
+        })
+        
+        self.id = stats["id"]
+        self.tier = stats["tier"]
+        self.cost = stats["cost"]
+        self.requires = stats.get("requires")
+        self.effect = stats["effect"]
+        self.value = stats["value"]
+        self.desc = stats.get("desc", "")
+    
+    def can_purchase(self, owned_vouchers: List[str]) -> bool:
+        """
+        Check if this voucher can be purchased.
+        Base vouchers (tier 1) always available if not owned.
+        Upgraded vouchers (tier 2) require their base voucher.
+        
+        Args:
+            owned_vouchers: List of voucher names already owned
+            
+        Returns:
+            True if voucher can be purchased
+        """
+        # Already owned
+        if self.name in owned_vouchers:
+            return False
+        
+        # Base voucher - always available
+        if self.tier == 1:
+            return True
+        
+        # Upgraded voucher - check if base is owned
+        return self.requires in owned_vouchers
+    
+    def to_vector(self) -> np.ndarray:
+        """
+        Returns a 6-element vector for observation space.
+        Shape: (6,)
+        """
+        effect_encoding = {
+            "none": 0, "shop_slots": 1, "shop_discount": 2,
+            "edition_rate": 3, "reroll_discount": 4,
+            "consumable_slots": 5, "spectral_in_arcana": 6,
+            "celestial_targeting": 7, "planet_mult": 8,
+            "hands_per_round": 9, "discards_per_round": 10,
+            "tarot_rate": 11, "planet_rate": 12,
+            "interest_cap": 13, "joker_slots": 14,
+            "cards_in_shop": 15, "enhanced_cards_in_shop": 16,
+            "ante_reduction": 17, "boss_reroll": 18,
+            "boss_reroll_unlimited": 19, "hand_size": 20,
+        }.get(self.effect, 0)
+        
+        return np.array([
+            float(self.id),
+            float(self.tier),
+            float(self.cost),
+            float(effect_encoding),
+            float(self.value),
+            1.0 if self.requires else 0.0
+        ], dtype=np.float32)
+    
+    def __repr__(self):
+        return f"<Voucher: {self.name}>"
+
+
+class VoucherManager:
+    """
+    Manages owned vouchers and calculates their effects.
+    Provides a centralized way to query active voucher bonuses.
+    """
+    
+    def __init__(self):
+        self.owned_vouchers: List[str] = []
+    
+    def purchase(self, voucher_name: str) -> bool:
+        """
+        Attempt to purchase a voucher.
+        
+        Args:
+            voucher_name: Name of voucher to purchase
+            
+        Returns:
+            True if purchase successful
+        """
+        voucher = Voucher(voucher_name)
+        if voucher.can_purchase(self.owned_vouchers):
+            self.owned_vouchers.append(voucher_name)
+            return True
+        return False
+    
+    def has_voucher(self, name: str) -> bool:
+        """Check if a voucher is owned."""
+        return name in self.owned_vouchers
+    
+    def get_effect_value(self, effect_type: str) -> float:
+        """
+        Get the total value for a specific effect type.
+        Sums values from all owned vouchers with that effect.
+        
+        Args:
+            effect_type: The effect type to query
+            
+        Returns:
+            Total effect value (0 if no vouchers provide it)
+        """
+        total = 0.0
+        for name in self.owned_vouchers:
+            voucher = Voucher(name)
+            if voucher.effect == effect_type:
+                total += voucher.value
+        return total
+    
+    def get_shop_slots_bonus(self) -> int:
+        """Get bonus shop card slots from vouchers."""
+        return int(self.get_effect_value("shop_slots"))
+    
+    def get_shop_discount(self) -> float:
+        """Get total shop discount (0.0 to 0.5)."""
+        return self.get_effect_value("shop_discount")
+    
+    def get_reroll_discount(self) -> int:
+        """Get reroll cost reduction."""
+        return int(self.get_effect_value("reroll_discount"))
+    
+    def get_consumable_slots_bonus(self) -> int:
+        """Get bonus consumable slots."""
+        return int(self.get_effect_value("consumable_slots"))
+    
+    def get_hands_bonus(self) -> int:
+        """Get bonus hands per round."""
+        return int(self.get_effect_value("hands_per_round"))
+    
+    def get_discards_bonus(self) -> int:
+        """Get bonus discards per round."""
+        return int(self.get_effect_value("discards_per_round"))
+    
+    def get_joker_slots_bonus(self) -> int:
+        """Get bonus joker slots (from Antimatter)."""
+        return int(self.get_effect_value("joker_slots"))
+    
+    def get_hand_size_bonus(self) -> int:
+        """Get bonus hand size."""
+        return int(self.get_effect_value("hand_size"))
+    
+    def get_interest_cap(self) -> int:
+        """Get interest cap (default 5, can be 10 or 20)."""
+        cap = self.get_effect_value("interest_cap")
+        return int(cap) if cap > 0 else 5
+    
+    def get_tarot_rate(self) -> float:
+        """Get tarot appearance multiplier (1.0 to 4.0)."""
+        rate = self.get_effect_value("tarot_rate")
+        return rate if rate > 0 else 1.0
+    
+    def get_planet_rate(self) -> float:
+        """Get planet appearance multiplier (1.0 to 4.0)."""
+        rate = self.get_effect_value("planet_rate")
+        return rate if rate > 0 else 1.0
+    
+    def get_edition_rate(self) -> float:
+        """Get edition appearance multiplier (1.0 to 4.0)."""
+        rate = self.get_effect_value("edition_rate")
+        return rate if rate > 0 else 1.0
+    
+    def has_observatory(self) -> bool:
+        """Check if Observatory is owned (Planet cards give X1.5)."""
+        return self.has_voucher("Observatory")
+    
+    def get_planet_mult(self) -> float:
+        """Get planet mult bonus (1.0 or 1.5 with Observatory)."""
+        return 1.5 if self.has_observatory() else 1.0
+    
+    def get_ante_reduction(self) -> int:
+        """Get total ante reduction from Hieroglyph/Petroglyph."""
+        return int(self.get_effect_value("ante_reduction"))
+    
+    def can_reroll_boss(self) -> bool:
+        """Check if boss blind reroll is available."""
+        return self.has_voucher("Director's Cut") or self.has_voucher("Retcon")
+    
+    def has_unlimited_boss_reroll(self) -> bool:
+        """Check if unlimited boss rerolls (Retcon)."""
+        return self.has_voucher("Retcon")
+    
+    def reset(self) -> None:
+        """Reset all owned vouchers for new run."""
+        self.owned_vouchers.clear()
+    
+    def set_starting_vouchers(self, vouchers: List[str]) -> None:
+        """Set starting vouchers from deck configuration."""
+        self.owned_vouchers = list(vouchers)
+    
+    def get_available_vouchers(self) -> List[str]:
+        """
+        Get list of vouchers available for purchase.
+        Returns vouchers that aren't owned and meet requirements.
+        """
+        available = []
+        for name in VOUCHER_DEFINITIONS.keys():
+            voucher = Voucher(name)
+            if voucher.can_purchase(self.owned_vouchers):
+                available.append(name)
+        return available
+    
+    def to_vector(self) -> np.ndarray:
+        """
+        Returns a 32-element binary vector indicating owned vouchers.
+        """
+        result = np.zeros(32, dtype=np.float32)
+        for name in self.owned_vouchers:
+            voucher = Voucher(name)
+            if 1 <= voucher.id <= 32:
+                result[voucher.id - 1] = 1.0
+        return result
+
+
 class ShopItem:
     """
     Wrapper for items displayed in the shop.
@@ -438,10 +873,12 @@ class ShopManager:
     
     REROLL_BASE_COST = 5
     
-    def __init__(self):
+    def __init__(self, voucher_manager: VoucherManager = None):
         self.shop_items: List[ShopItem] = []
+        self.shop_voucher: Optional[Voucher] = None  # Current voucher in shop
         self.reroll_count = 0
         self.is_open = False
+        self.voucher_manager = voucher_manager or VoucherManager()
         
         # Joker pool for generation (names from JOKER_DEFINITIONS)
         self.joker_pool = list(JOKER_DEFINITIONS.keys())
@@ -456,7 +893,16 @@ class ShopManager:
     
     @property
     def reroll_cost(self) -> int:
-        return self.REROLL_BASE_COST + self.reroll_count
+        base = self.REROLL_BASE_COST + self.reroll_count
+        discount = self.voucher_manager.get_reroll_discount()
+        return max(0, base - discount)
+    
+    def get_discounted_cost(self, original_cost: int) -> int:
+        """Apply voucher discount to an item cost."""
+        discount = self.voucher_manager.get_shop_discount()
+        if discount > 0:
+            return int(original_cost * (1.0 - discount))
+        return original_cost
     
     def open_shop(self) -> None:
         """Opens shop and generates initial items."""
@@ -468,28 +914,56 @@ class ShopManager:
         """Closes shop and clears inventory."""
         self.is_open = False
         self.shop_items.clear()
+        self.shop_voucher = None
     
     def refresh_shop(self) -> None:
         """Generates new shop items based on rarity weights."""
         self.shop_items.clear()
         slot_idx = 0
         
-        # Generate Jokers (2 slots)
-        for _ in range(self.MAX_SHOP_JOKERS):
+        # Generate Jokers (2 slots + bonus from vouchers)
+        bonus_slots = self.voucher_manager.get_shop_slots_bonus()
+        joker_count = self.MAX_SHOP_JOKERS
+        
+        for _ in range(joker_count):
             joker_name = self._weighted_joker_choice()
             joker = Joker(joker_name)
             self.shop_items.append(ShopItem(joker, slot_idx))
             slot_idx += 1
         
-        # Generate Consumables (2 slots - mix of tarot/planet)
-        for _ in range(self.MAX_SHOP_CONSUMABLES):
-            if random.random() < 0.6:  # 60% tarot, 40% planet
+        # Generate Consumables (2 slots - mix of tarot/planet based on vouchers)
+        consumable_count = self.MAX_SHOP_CONSUMABLES + bonus_slots
+        tarot_rate = self.voucher_manager.get_tarot_rate()
+        planet_rate = self.voucher_manager.get_planet_rate()
+        
+        for _ in range(consumable_count):
+            # Weighted choice based on voucher rates
+            total_weight = tarot_rate + planet_rate
+            tarot_chance = tarot_rate / total_weight
+            
+            if random.random() < tarot_chance:
                 name = random.choice(self.tarot_pool)
             else:
                 name = random.choice(self.planet_pool)
             consumable = Consumable(name)
             self.shop_items.append(ShopItem(consumable, slot_idx))
             slot_idx += 1
+        
+        # Generate a voucher if available
+        self._generate_shop_voucher()
+    
+    def _generate_shop_voucher(self) -> None:
+        """Generate a random available voucher for the shop."""
+        available = self.voucher_manager.get_available_vouchers()
+        if available:
+            voucher_name = random.choice(available)
+            self.shop_voucher = Voucher(voucher_name)
+        else:
+            # All vouchers owned, show Blank if not owned
+            if not self.voucher_manager.has_voucher("Blank"):
+                self.shop_voucher = Voucher("Blank")
+            else:
+                self.shop_voucher = None
     
     def _weighted_joker_choice(self) -> str:
         """Selects a joker based on rarity weights."""
@@ -539,11 +1013,27 @@ class ShopManager:
         """
         for shop_item in self.shop_items:
             if shop_item.slot_index == slot_index and not shop_item.is_sold:
-                if current_money >= shop_item.cost:
+                discounted_cost = self.get_discounted_cost(shop_item.cost)
+                if current_money >= discounted_cost:
                     shop_item.is_sold = True
-                    return shop_item.item, current_money - shop_item.cost
+                    return shop_item.item, current_money - discounted_cost
                 break
         return None, current_money
+    
+    def purchase_voucher(self, current_money: int) -> tuple:
+        """
+        Attempts to purchase the current shop voucher.
+        Returns: (success: bool, remaining_money: int)
+        """
+        if self.shop_voucher is None:
+            return False, current_money
+        
+        discounted_cost = self.get_discounted_cost(self.shop_voucher.cost)
+        if current_money >= discounted_cost:
+            if self.voucher_manager.purchase(self.shop_voucher.name):
+                self.shop_voucher = None
+                return True, current_money - discounted_cost
+        return False, current_money
     
     def get_shop_vector(self, max_slots: int = 10) -> np.ndarray:
         """
